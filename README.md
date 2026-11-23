@@ -1,5 +1,9 @@
 # Employee Management System
 
+**[Open live demo](https://dhanish-employee-demo.onrender.com/)** · **[One-click access, demo credentials and verified checks](LIVE-DEMO.md)**
+
+Click **Enter employee demo** on the homepage. The hosted version uses optional SQLite demo mode and fictional shared records; the normal local SQL Server configuration is retained. Demo changes reset on service restart.
+
 A web-based Employee Management System developed using ASP.NET Core MVC, Entity Framework Core, and SQL Server. This application helps manage employee records efficiently with authentication, dashboard, search functionality, and CRUD operations.
 
 ## Features
@@ -49,7 +53,7 @@ Update-Database
 1. Clone the repository
 
 ```bash
-git clone https://github.com/YourGitHubUserName/EmployeeManagementSystem.git
+git clone https://github.com/dhanishmaurya0001-gif/EmployeeManagementSystem.git
 ```
 
 2. Open the project in Visual Studio 2022
