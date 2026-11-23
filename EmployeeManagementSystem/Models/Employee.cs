@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace EmployeeManagementSystem.Models
 {
@@ -7,14 +7,17 @@ namespace EmployeeManagementSystem.Models
         public int Id { get; set; }
 
         [Required]
-        public string Name { get; set; }
+        [StringLength(120)]
+        public string Name { get; set; } = string.Empty;
 
         [Required]
-        public string Department { get; set; }
+        [StringLength(120)]
+        public string Department { get; set; } = string.Empty;
 
         [Required]
         [EmailAddress]
-        public string Email { get; set; }
+        [StringLength(200)]
+        public string Email { get; set; } = string.Empty;
 
         [Range(1000, 1000000)]
         public decimal Salary { get; set; }

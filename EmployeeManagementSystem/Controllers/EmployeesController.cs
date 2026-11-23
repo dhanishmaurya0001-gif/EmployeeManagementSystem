@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -22,9 +22,11 @@ namespace EmployeeManagementSystem.Controllers
         }
 
         // GET: Employees
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? searchString)
         {
-            return View(await _context.Employees.ToListAsync());
+            var employees = _context.Employees.AsQueryable();
+            if (!string.IsNullOrWhiteSpace(searchString)) employees = employees.Where(e => e.Name.Contains(searchString));
+            return View(await employees.ToListAsync());
         }
 
         // GET: Employees/Details/5
@@ -139,18 +141,13 @@ namespace EmployeeManagementSystem.Controllers
         // POST: Employees/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Index(string searchString)
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var employees = from e in _context.Employees
-                            select e;
-
-            if (!String.IsNullOrEmpty(searchString))
-            {
-                employees = employees.Where(s =>
-                    s.Name.Contains(searchString));
-            }
-
-            return View(await employees.ToListAsync());
+            var employee = await _context.Employees.FindAsync(id);
+            if (employee is null) return NotFound();
+            _context.Employees.Remove(employee);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
 
         private bool EmployeeExists(int id)
